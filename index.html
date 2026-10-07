@@ -73,14 +73,14 @@
   /* Moldura da Foto Harmônica */
   .avatar-wrapper {
     position: relative;
-    margin-top: 15px;
-    margin-bottom: 16px;
+    margin-top: 10px;
+    margin-bottom: 14px;
     z-index: 10;
   }
 
   .avatar-box {
-    width: 140px;
-    height: 140px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
     border: 4px solid #28a08d;
     padding: 3px;
@@ -105,7 +105,7 @@
   /* Tipografia do Perfil */
   .profile-info {
     text-align: center;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     z-index: 10;
   }
 
@@ -138,7 +138,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 9px;
     z-index: 10;
   }
 
@@ -150,7 +150,7 @@
     background: var(--btn-bg);
     border: 1px solid var(--btn-border);
     backdrop-filter: blur(5px);
-    padding: 13px 18px;
+    padding: 11px 16px;
     border-radius: 18px;
     text-decoration: none;
     color: var(--text-dark);
@@ -175,7 +175,7 @@
   }
 
   .btn-icon {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .btn-text {
@@ -471,6 +471,14 @@
       <span class="btn-arrow">➔</span>
     </button>
 
+    <button type="button" class="btn-clean" id="openGiftBtn">
+      <div class="btn-content">
+        <span class="btn-icon">🎁</span>
+        <span class="btn-text">Vale Presente</span>
+      </div>
+      <span class="btn-arrow">➔</span>
+    </button>
+
     <button type="button" class="btn-clean" id="openAcademicBtn">
       <div class="btn-content">
         <span class="btn-icon">🎓</span>
@@ -498,6 +506,37 @@
 
   <div class="footer-text">
     Toque nos botões para conectar
+  </div>
+
+  <!-- Modal Vale Presente -->
+  <div class="modal-overlay" id="giftModal">
+    <div class="modal-header">
+      <div class="modal-title">🎁 Vale Presente</div>
+      <button type="button" class="close-btn" id="closeGiftBtn">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="detail-card">
+        Que tal presentear quem você ama com algo diferente? Um "reset" na vida que te proporcione leveza e bem estar?<br><br>
+        Você pode escolher entre <b>Massagem Terapêutica</b> ou <b>Drenagem Linfática</b>.<br><br>
+        <b>Duração:</b> 1h30.
+      </div>
+
+      <div class="quote-card" style="margin-top: 10px;">
+        <div class="quote-title">Presenteie com Cuidado</div>
+        <div class="quote-desc">
+          Adquira seu Vale Presente diretamente pelo WhatsApp e envie uma experiência única de relaxamento.
+        </div>
+      </div>
+
+      <a href="https://wa.me/41999308822?text=Olá!%20Gostaria%20de%20adquirir%20um%20Vale%20Presente." class="btn-clean" style="margin-top: 10px; background: #ffffff; border-color: var(--accent-teal);" target="_blank" rel="noopener noreferrer">
+        <div class="btn-content">
+          <span class="btn-icon">💬</span>
+          <span class="btn-text">Solicitar Vale Presente via WhatsApp</span>
+        </div>
+        <span class="btn-arrow">➔</span>
+      </a>
+    </div>
   </div>
 
   <!-- Modal 1: Lista de Especialidades -->
@@ -715,7 +754,7 @@
       <div class="detail-card">
         Durante todo o Ciclo Gravídico-Puerperal as transformações que ocorrem no corpo da mulher podem causar inchaço, dor muscular, desconforto gástrico, sonolência, alterações emocionais, entre outros.<br><br>
         Técnicas como a Drenagem Linfática, Massagem Terapêutica, Acupuntura e Auriculoterapia trazem grandes benefícios à saúde e conforto no dia a dia.<br><br>
-        Geralmente as sessões ocorrem após as primeiras 12 semanas, com liberação do médico Obstetra.
+        Geralmente, as sessões ocorrem após as primeiras 12 semanas, com liberação do médico Obstetra.
       </div>
     </div>
   </div>
@@ -830,6 +869,13 @@
 
     openSpecBtn.addEventListener('click', () => specModal.classList.add('active'));
     closeSpecBtn.addEventListener('click', () => specModal.classList.remove('active'));
+
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    const closeGiftBtn = document.getElementById('closeGiftBtn');
+    const giftModal = document.getElementById('giftModal');
+
+    openGiftBtn.addEventListener('click', () => giftModal.classList.add('active'));
+    closeGiftBtn.addEventListener('click', () => giftModal.classList.remove('active'));
 
     const openAcademicBtn = document.getElementById('openAcademicBtn');
     const closeAcademicBtn = document.getElementById('closeAcademicBtn');
